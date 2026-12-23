@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KANUVA | Premium Thrift & Fashion</title>
+<meta name="claude:search" content="Product page for KANUVA, a premium thrift and fashion store. Shows a jacket and a side offer for a pack of 2 T-shirts, each with an image gallery, price, discount and product code. Buy now copies the code and opens the order form. Warm cream, charcoal and bronze palette.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+/* ===== COLORS: sab colors yahin se badal sakte ho (form wale colors hain) ===== */
+:root{--bg:#f5f3ef;--ink:#171717;--mute:#8a8176;--bronze:#b58a55;--deep:#8f693d;--sand:#f2e9dc;--sand2:#eee4d6;--paper:#fcfaf7;--dk:#40372d;--gold:#d4b58c;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+/* Upar ka KANUVA header */
+header{background:linear-gradient(135deg,#171717,var(--dk));color:#fff;text-align:center;padding:28px 16px}
+header b{display:block;font-family:Georgia,serif;font-size:30px;font-weight:400;letter-spacing:6px}
+header span{color:var(--gold);font-size:12px;letter-spacing:3px}
+/* Page layout: left me main product, right side me offer card */
+main.page{max-width:1180px;margin:32px auto;padding:0 16px;display:grid;grid-template-columns:1fr 270px;gap:20px;align-items:start}
+.wrap{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--sand2);box-shadow:0 10px 30px rgba(23,23,23,.08)}
+/* Image gallery: bada photo + neeche chhote thumbnails */
+.gal{position:relative;background:#171717;display:flex;flex-direction:column}
+.stage{aspect-ratio:1/1;background:linear-gradient(135deg,#171717,var(--dk))}
+.im{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.im svg{width:75%;max-height:100%}
+.thumbs{display:flex;gap:8px;padding:10px;background:#171717}
+.th{width:58px;height:58px;padding:0;border:2px solid transparent;background:var(--dk);cursor:pointer}
+.th.on{border-color:var(--bronze)}
+.th .im svg{width:100%}
+.tag{position:absolute;top:18px;left:18px;z-index:2;background:var(--bronze);color:#fff;font-size:13px;padding:6px 12px}
+/* Product ki details wala hissa */
+.info{padding:34px 30px;display:flex;flex-direction:column;gap:16px}
+.cat{color:var(--deep);font-size:12px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:30px;line-height:1.2;margin:0}
+p{margin:0;color:#5f574d;line-height:1.6;font-size:15px}
+.price{font-family:Georgia,serif;font-size:28px;color:var(--deep)}
+.price s{font-size:16px;color:var(--mute);margin-left:8px}
+.pct{font-family:Arial,sans-serif;font-style:normal;font-size:13px;background:var(--sand);color:var(--deep);border:1px solid var(--bronze);padding:3px 8px;margin-left:8px;vertical-align:middle}
+.code{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--sand2);padding:12px 14px}
+.code small{color:var(--mute);font-size:13px}
+.code strong{font-family:Consolas,Menlo,monospace;font-size:15px;color:var(--dk)}
+button{background:#171717;color:#fff;border:0;padding:15px;font-size:15px;letter-spacing:1px;font-family:Arial,sans-serif;cursor:pointer}
+button:hover{background:var(--dk)}
+button:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+.msg{min-height:18px;font-size:13px;color:#245b2a}
+.back{background:transparent;color:var(--ink);border:1px solid var(--sand2);padding:8px 14px;font-size:13px;align-self:flex-start}
+/* Side wala offer card */
+.side{background:#fff;border:1px solid var(--sand2);border-top:4px solid var(--bronze);box-shadow:0 10px 30px rgba(23,23,23,.08);display:flex;flex-direction:column}
+.side .gal{padding:0}
+.side .sb{padding:18px;display:flex;flex-direction:column;gap:10px}
+.side h2{margin:0;font-family:Georgia,serif;font-weight:400;font-size:19px;line-height:1.25}
+.side .price{font-size:24px}
+/* Popup (3 sec baad aane wala) */
+.ov{position:fixed;inset:0;background:rgba(23,23,23,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.ov.show{display:flex}
+.pop{position:relative;background:#fff;border-top:4px solid var(--bronze);max-width:380px;width:100%;padding:30px 26px 26px;text-align:center;display:flex;flex-direction:column;gap:12px}
+.pop h2{margin:0;font-family:Georgia,serif;font-weight:400;font-size:22px}
+.pop .deal{font-family:Georgia,serif;font-size:28px;color:var(--deep)}
+.pop .pimg{height:170px;background:linear-gradient(135deg,#171717,var(--dk))}
+.x{position:absolute;top:6px;right:6px;width:36px;height:36px;padding:0;background:transparent;color:var(--ink);font-size:22px}
+.x:hover{background:var(--sand)}
+.row{display:flex;gap:10px}.row button{flex:1}
+.cut{background:#fff;color:var(--ink);border:1px solid var(--sand2)}
+.cut:hover{background:var(--sand)}
+/* Offer product ka full page */
+.pg{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;z-index:60;padding:24px 16px}
+.pg.show{display:block}
+.pg .wrap{max-width:920px;margin:0 auto}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:20px 16px 30px;letter-spacing:1px}
+/* Mobile ke liye */
+@media(max-width:1000px){main.page{grid-template-columns:1fr;max-width:920px}}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>KANUVA</b><span>PREMIUM THRIFT &amp; FASHION</span></header>
+
+<!-- Yahan main product (jacket) aata hai -->
+<main class="page"><div id="mainSlot"></div><aside id="sideSlot" aria-label="Offer product"></aside></main>
+<footer>© KANUVA · PREMIUM THRIFT &amp; FASHION</footer>
+
+<!-- Popup: page khulne ke 3 sec baad -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Special offer">
+  <div class="pop" id="popBody"></div>
+</div>
+<!-- Offer product ka page (popup ya side card ke button se khulta hai) -->
+<div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="Offer product"><div id="pgSlot"></div></div>
+
+<script>
+/* =====================================================================
+   1) SETTINGS - YAHAN SE SAB KUCH BADLO
+   ===================================================================== */
+
+// Order form ka link. Buy dabane par ye khulta hai.
+var FORM_URL = "https://kartik20191.github.io/KANUVA_THRIFT/";
+
+// Popup kitne second baad aaye (1000 = 1 second)
+var POPUP_DELAY = 3000;
+
+// ---------- MAIN PRODUCT (jacket) ----------
+var JACKET = {
+  tag: "",                              // image ke upar chhota tag. Khali chhodo to nahi dikhega
+  cat: "OUTERWEAR",                     // chhota category naam
+  name: "Vintage Leather Jacket",       // product ka naam
+  desc: "A hand-picked, cleaned and quality-checked premium thrift jacket from the KANUVA collection.", // description
+  price: 2499,                          // abhi ka price (sirf number)
+  oldPrice: 5999,                       // cut wala purana price. Discount % apne aap nikal jayega. Nahi chahiye to 0 likho
+  code: "KANUVA-JKT-0001",              // product code (form ke liye KANUVA- se start hona zaroori hai)
+  kind: "jkt",                          // "jkt" = jacket ki drawing, "tee" = t-shirt ki drawing (jab tak photo na lage)
+
+  // IMAGES: yahan jacket ki photos daalo, jitni chaho (1, 2, 3...).
+  // Example: images: ["images/jacket1.jpg", "images/jacket2.jpg"],
+  // Khali [] rakhoge to abhi wali drawing dikhegi.
+  images: [],
+  minShots: 3                           // kam se kam kitne photo slot dikhane hain
+};
+
+// ---------- OFFER PRODUCT (2 T-shirts) ----------
+var OFFER = {
+  tag: "OFFER",
+  cat: "T-SHIRTS",
+  name: "Premium Thrift T-Shirts, Pack of 2",
+  desc: "Two hand-picked, cleaned and quality-checked premium thrift T-shirts at one price.",
+  sideText: "Two T-shirts at one price.",   // side card ka chhota text
+  popupText: "2 T-Shirts for ₹3,499",       // popup ki badi line
+  price: 3499,
+  oldPrice: 0,                              // purana price daaloge to cut + % dikhega
+  code: "KANUVA-TSH-2PACK",
+  kind: "tee",
+
+  // IMAGES: offer ki kam se kam 4 photos yahan daalo.
+  // Example: images: ["images/tee1.jpg","images/tee2.jpg","images/tee3.jpg","images/tee4.jpg"],
+  // Khali [] rakhoge to 4 placeholder dikhenge. 4 se zyada photo daaloge to sab dikhengi.
+  images: [],
+  minShots: 3                               // offer me kam se kam 4 slot
+};
+
+/* NOTE (image ke bare me): Claude ke hosted page me bahar ke links (http://...) se image nahi dikhti.
+   Isliye ya to mujhse photos embed karwao, ya ye file apne GitHub Pages me rakho
+   aur images ko "images/naam.jpg" jaise path se lagao. Image na mile to drawing apne aap dikhegi. */
+
+/* =====================================================================
+   2) COPY + BUY LOGIC  (isko chhedne ki zaroorat nahi)
+   ===================================================================== */
+
+// Code copy karne ka backup tarika (purane browsers ke liye)
+function fallback(t){try{var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();var ok=document.execCommand("copy");document.body.removeChild(a);return ok}catch(e){return false}}
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).then(function(){return true},function(){return fallback(t)})}}catch(e){}return Promise.resolve(fallback(t))}
+
+// Buy dabane par: form kholo + code copy karo + message dikhao
+function buyWith(code,msgEl){
+  var win=window.open(FORM_URL,"_blank");
+  copyText(code).then(function(ok){
+    msgEl.textContent=ok?"Product code copied: "+code+". Paste it into the order form.":"Could not copy automatically. Please copy the code manually: "+code;
+    if(!win){window.location.href=FORM_URL}
+  });
+}
+
+/* =====================================================================
+   3) PAGE BANANE WALA CODE (images, gallery, cards)
+   ===================================================================== */
+
+// Drawings (jab tak asli photo nahi lagti)
+var SHAPES={jkt:"M38 8 L60 18 L82 8 L108 26 L98 52 L88 46 V100 H32 V46 L22 52 L12 26 Z",tee:"M30 10 L45 6 Q60 18 75 6 L90 10 L110 28 L96 40 L88 34 V90 H32 V34 L24 40 L10 28 Z"};
+var COLORS=["#2c261f","#b58a55","#d4b58c","#6b5a45","#40372d","#8f693d"];
+function ph(kind,i){return '<svg viewBox="0 0 120 110" role="img" aria-label="Photo '+(i+1)+'"><path d="'+SHAPES[kind]+'" fill="'+COLORS[i%6]+'" stroke="#d4b58c" stroke-width="1.5"/><text x="60" y="108" text-anchor="middle" font-size="7" fill="#d4b58c" font-family="Arial">PHOTO '+(i+1)+'</text></svg>'}
+
+// Ek image box banata hai. Photo na load ho to drawing dikhata hai
+function pic(src,kind,i,alt){
+  var w=document.createElement("div");w.className="im";
+  if(src){var im=new Image();im.alt=alt;im.onerror=function(){w.innerHTML=ph(kind,i)};im.src=src;w.appendChild(im)}
+  else{w.innerHTML=ph(kind,i)}
+  return w;
+}
+
+// Gallery: bada photo + thumbnails (thumbnail dabane par photo badal jata hai)
+function gallery(p,showThumbs){
+  var n=Math.max(p.images.length,p.minShots||1);
+  var g=document.createElement("div");g.className="gal";
+  if(p.tag){var t=document.createElement("div");t.className="tag";t.textContent=p.tag;g.appendChild(t)}
+  var stage=document.createElement("div");stage.className="stage";
+  stage.appendChild(pic(p.images[0],p.kind,0,p.name));g.appendChild(stage);
+  if(showThumbs&&n>1){
+    var tb=document.createElement("div");tb.className="thumbs";
+    for(var i=0;i<n;i++){(function(i){
+      var b=document.createElement("button");b.type="button";b.className="th"+(i===0?" on":"");b.setAttribute("aria-label","Show photo "+(i+1));
+      b.appendChild(pic(p.images[i],p.kind,i,p.name));
+      b.onclick=function(){stage.replaceChildren(pic(p.images[i],p.kind,i,p.name));[].forEach.call(tb.children,function(c){c.classList.remove("on")});b.classList.add("on")};
+      tb.appendChild(b);
+    })(i)}
+    g.appendChild(tb);
+  }
+  return g;
+}
+
+// Price likhne ka format
+function rs(n){return "₹"+n.toLocaleString("en-IN")}
+function priceHtml(p){
+  var h=rs(p.price);
+  if(p.oldPrice>p.price){h+=" <s>"+rs(p.oldPrice)+"</s> <em class='pct'>"+Math.round((1-p.price/p.oldPrice)*100)+"% off</em>"}
+  return h;
+}
+
+// Poora product card (image + details + buy button)
+function productCard(p,withBack){
+  var w=document.createElement("div");w.className="wrap";
+  w.appendChild(gallery(p,true));
+  var i=document.createElement("div");i.className="info";
+  i.innerHTML=(withBack?'<button class="back" type="button">← BACK</button>':'')+
+    '<div class="cat">'+p.cat+'</div><h1>'+p.name+'</h1><p>'+p.desc+'</p>'+
+    '<div class="price">'+priceHtml(p)+'</div>'+
+    '<div class="code"><small>Product code</small><strong>'+p.code+'</strong></div>'+
+    '<button class="buy" type="button">BUY NOW</button><div class="msg" role="status"></div>';
+  var msg=i.querySelector(".msg");
+  i.querySelector(".buy").onclick=function(){buyWith(p.code,msg)};
+  if(withBack){i.querySelector(".back").onclick=closePg}
+  w.appendChild(i);return w;
+}
+
+var ov=document.getElementById("ov"),pg=document.getElementById("pg");
+function closePop(){ov.classList.remove("show")}
+function closePg(){pg.classList.remove("show")}
+function openOffer(){closePop();pg.classList.add("show");pg.scrollTop=0}
+
+// 1. Main product (jacket)
+document.getElementById("mainSlot").appendChild(productCard(JACKET,false));
+
+// 2. Side wala offer card
+(function(){
+  var s=document.getElementById("sideSlot");s.className="side";
+  s.appendChild(gallery(OFFER,false));
+  var b=document.createElement("div");b.className="sb";
+  b.innerHTML='<div class="cat">'+OFFER.cat+'</div><h2>'+OFFER.name+'</h2><div class="price">'+priceHtml(OFFER)+'</div><p>'+OFFER.sideText+'</p><button type="button">VIEW OFFER</button>';
+  b.querySelector("button").onclick=openOffer;
+  s.appendChild(b);
+})();
+
+// 3. Offer product ka full page
+document.getElementById("pgSlot").appendChild(productCard(OFFER,true));
+
+// 4. Popup
+(function(){
+  var p=document.getElementById("popBody");
+  p.innerHTML='<button class="x" type="button" aria-label="Close">×</button><h2>Special Offer</h2><div class="pimg"></div><div class="deal">'+OFFER.popupText+'</div><div class="row"><button class="cut" type="button">CLOSE</button><button class="go" type="button">BUY NOW</button></div>';
+  p.querySelector(".pimg").appendChild(pic(OFFER.images[0],OFFER.kind,0,OFFER.name));
+  p.querySelector(".x").onclick=closePop;
+  p.querySelector(".cut").onclick=closePop;
+  p.querySelector(".go").onclick=openOffer;   // popup ka Buy now -> pehle offer product ka page khulta hai
+})();
+ov.addEventListener("click",function(e){if(e.target===ov)closePop()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closePop();closePg()}});
+setTimeout(function(){if(!pg.classList.contains("show"))ov.classList.add("show")},POPUP_DELAY);
+</script>
+</body>
+</html>
